@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">📊 Weekly Analytics</h2>
+
+<!-- ======================== -->
+<!--      MOOD INSIGHTS       -->
+<!-- ======================== -->
+<div class="card p-3 mb-4">
+  <h4>🔍 Key Insights</h4>
+  <ul>
+    <li><strong>Total moods logged this week:</strong> {{ total_moods }}</li>
+    <li><strong>Most active day:</strong> {{ best_day }}</li>
+    <li><strong>Least active day:</strong> {{ worst_day }}</li>
+  </ul>
+</div>
+
+<!-- Mood Chart -->
+<div class="card p-3 mb-4">
+  <h4>📅 Mood Frequency (Last 7 days)</h4>
+  <canvas id="moodChart" height="120"></canvas>
+</div>
+
+<script>
+let labels = {{ labels | tojson }};
+let counts = {{ counts | tojson }};
+
+new Chart(document.getElementById("moodChart"), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Mood Entries",
+            data: counts,
+            backgroundColor: "rgba(26, 115, 232, 0.6)",
+            borderColor: "#1a73e8",
+            borderWidth: 1
+        }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: true, precision: 0 }
+      }
+    }
+});
+</script>
+
+<!-- ======================== -->
+<!--     STUDY INSIGHTS       -->
+<!-- ======================== -->
+<div class="card p-3 mb-4">
+  <h4>📚 Study Insights</h4>
+  <p><strong>Most studied topic:</strong> {{ most_studied }}</p>
+  <p><strong>Total study minutes (last 7 days):</strong> {{ total_study_last7 }}</p>
+</div>
+
+<!-- Study by Topic -->
+<div class="card p-3 mb-4">
+  <h4>🧭 Study by Topic</h4>
+  <canvas id="studyChart" height="120"></canvas>
+</div>
+
+<!-- Daily Study Trend -->
+<div class="card p-3 mb-4">
+  <h4>📈 Daily Study (Last 7 days)</h4>
+  <canvas id="dailyStudyChart" height="120"></canvas>
+</div>
+
+<script>
+// =====================
+// STUDY BY TOPIC (PIE)
+// =====================
+let studyLabels = {{ study_labels | tojson }};
+let studyMinutes = {{ study_minutes | tojson }};
+
+if (studyLabels.length > 0) {
+  new Chart(document.getElementById("studyChart"), {
+    type: 'pie',
+    data: {
+      labels: studyLabels,
+      datasets: [{
+        data: studyMinutes,
+        backgroundColor: [
+          "#1a73e8", "#34a853", "#fbbc04", "#ea4335", "#a142f4", "#24c1e0"
+        ]
+      }]
+    }
+  });
+}
+
+// ========================
+// DAILY STUDY (BAR CHART)
+// ========================
+let dailyLabels = {{ daily_study_labels | tojson }};
+let dailyMinutes = {{ daily_study_minutes | tojson }};
+
+if (dailyLabels.length > 0) {
+  new Chart(document.getElementById("dailyStudyChart"), {
+    type: 'bar',
+    data: {
+      labels: dailyLabels,
+      datasets: [{
+        label: "Minutes",
+        data: dailyMinutes,
+        backgroundColor: "rgba(52, 168, 83, 0.6)",
+        borderColor: "#34a853",
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+</script>
+
+{% endblock %}

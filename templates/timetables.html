@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h3 class="mb-0">Timetables</h3>
+    <a class="btn btn-sm btn-primary" href="{{ url_for('create_timetable') }}">Create Timetable</a>
+  </div>
+
+  <table class="table table-striped">
+    <thead><tr><th>ID</th><th>Name</th><th>Minutes</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for t in timetables %}
+      <tr>
+        <td>{{ t[0] }}</td>
+        <td>{{ t[1] }}</td>
+        <td>{{ t[3] }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('timetable_detail', tid=t[0]) }}">View</a>
+          <a class="btn btn-sm btn-success" href="{{ url_for('start_timetable', tid=t[0]) }}">Start</a>
+          <a class="btn btn-sm btn-secondary" href="{{ url_for('export_timetable', tid=t[0]) }}">Export</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
